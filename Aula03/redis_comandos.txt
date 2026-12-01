@@ -1,0 +1,23 @@
+# Aula 03 — Bloco B
+# Abrir redis-cli: docker exec -it shopgrids-redis-avp1 redis-cli
+# Dentro do redis-cli, cole os comandos abaixo sem estas linhas de comentário.
+# Exercício 4: três sessões com validade de 60 s
+SET session:user_1 token_alice_1 EX 60
+SET session:user_2 token_alice_2 EX 60
+SET session:user_3 token_alice_3 EX 60
+GET session:user_1
+GET session:user_2
+GET session:user_3
+TTL session:user_1
+TTL session:user_2
+TTL session:user_3
+# Espere alguns segundos e repita TTL para observar a contagem regressiva.
+TTL session:user_1
+# Exercício 5: carrinho como hash, dois itens; um deles ganha +2
+HSET cart:aluno_10 9780000000002 1 9780000000019 2
+HINCRBY cart:aluno_10 9780000000002 2
+HGETALL cart:aluno_10
+# Exercício 6: conferir a memória no Redis Insight
+TYPE cart:aluno_10
+MEMORY USAGE cart:aluno_10
+# Ao concluir, use exit para sair do redis-cli.
